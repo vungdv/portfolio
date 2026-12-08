@@ -1,4 +1,4 @@
-# Vung Do Van: Portfolio
+# Portfolio
 I'm a result-oriented engineer, who cares about end-user's problems before any fixed technical solution.
 
 | Project | Year | Status | Most relevant to this role |
@@ -66,3 +66,30 @@ There are still a lot of open questions I haven't touched on such as:
 
 **One hard problem.** They came with a request to rebuild the system into new technology so it can be easy to deploy, scale, ...
 In the first month while we're in a knowledge transfer stage, I drafted a solution with an opensource headless content management system, implemented some use cases and discussed with client's technical leader. He liked it and moved it to product manager & CEO. I prepared a presentation to demonstrated their challenges, what a good solution look like to solve those challenges, and finally showed them the PoC. From the original approach I don't believe on the success of the project especially it run through covid pandamic, however we delivered it faster, cheaper, and beyond their expectation.
+
+# Screening questions
+1. Describe an AI or LLM feature you shipped. What broke, and how did you fix it?
+Please see the project #1 and #2.
+
+2. When an AI coding tool produces code that looks right but isn't, how do you catch it? Give a real example.
+When I was implementing [a micro-frontend with webcomponent](https://github.com/vungdv/micro-frontend-webcomponent/tree/main/apps), for some first spikes, the app was worked fine, all unit-tests are passed. But when I looked into the code, the structure is so hard to understand, when I wanted to add more components or apps, the changes look weird as it changed the places that are not intentional. So I deciđed to re-design it, the shell behavior look like an orchestrator so I hinted it with mediator pattern, I updated the description for each component. Finally, regenerated the code from re-define spec.
+
+3. How would you set up row-level security in Supabase so staff only see their own division's records?
+
+How the security work in supabase?
+- Auth: for general each custom use their own database for data protection, limitation, and outages configuration. When any user login, their jwt will be shared at database level via auth. So we could check such as auth.uid() at database level. 
+- Define security data model of devision and the relationship to other data like user & records: one-one, one-to-many or many-to-many. Only specific role has permision to change data in devision, user belong to devision tables.  
+- Use PostgreSQL POLICY feature to defines row-level access rules
+I drafted a spec here to turn ["Coco: pre-orders" into a multi-tenant](https://github.com/vungdv/coco/blob/f85ba111e506c2d7df3e2c43205508f05deb08bf/docs/specs/restaurants/2.design.md)
+
+
+4. Which accounting, Microsoft 365 or other business APIs have you integrated, and what was the hardest part?
+
+I've integrated with M-Files for document management, and worked with payment reconciliation integrations using webhooks with HMAC authentication.
+
+One of the challenging parts was making sure that incoming webhook requests were properly authenticated and that we could trust the data before processing it. We also had to consider duplicate notifications, retries, and handling cases where the payment provider and our system might temporarily have different states.
+
+With M-Files, the challenge was more about integrating an external document management system into the application's workflow and dealing with its API and data model.
+
+In general, I think the difficult part of business API integration is not just connecting two systems, but making sure the integration is secure, reliable, and handles failures properly.
+
